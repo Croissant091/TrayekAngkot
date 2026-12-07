@@ -1,13 +1,12 @@
 # TrayekAngkot
 
-Tugas Besar Struktur Data — Kelas IF-49-REG11, Telkom University (Ganjil 2026/2027)
+Tugas Besar Struktur Data - Kelas IF-49-REG11, Telkom University (Ganjil 2026/2027)
 
-**Topik 9 — Trayek Angkot dan Halte**
+**Topik 9 - Trayek Angkot dan Halte**
 
 ## Deskripsi
 
-Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kota dan halte.
-Satu trayek melewati banyak halte, dan satu halte dapat dilewati banyak trayek (relasi M-N).
+Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kota dan halte. Satu trayek melewati banyak halte, dan satu halte dapat dilewati banyak trayek (relasi M-N).
 
 ## Struktur Data
 
@@ -16,8 +15,8 @@ Satu trayek melewati banyak halte, dan satu halte dapat dilewati banyak trayek (
 | Multi Linked List (MLL-01) | List parent **Trayek** dan list child **Halte** terpisah. Setiap trayek menyimpan list relasi yang menunjuk ke elemen halte; urutan elemen relasi = urutan halte pada rute. |
 | Binary Search Tree | Indeks halte dengan key **kode halte** (string, dibandingkan alfabetis). Node BST menunjuk ke elemen di list halte. Kode halte kembar ditolak saat insert. |
 
-- **Parent – Trayek**: kodeTrayek, namaRute, warnaAngkot, tarif
-- **Child – Halte**: kodeHalte, nama, kelurahan
+- **Parent - Trayek**: kodeTrayek, namaRute, warnaAngkot, tarif
+- **Child - Halte**: kodeHalte, nama, kelurahan
 - **Relasi**: pointer ke halte, disusun sesuai urutan rute
 
 ## Fitur
