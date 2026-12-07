@@ -55,5 +55,9 @@ adrTrayek alokasiTrayek(Trayek x);
 adrHalte alokasiHalte(Halte x);
 void insertLastTrayek(ListTrayek &L, adrTrayek p);
 void insertFirstHalte(ListHalte &L, adrHalte p);
+adrTrayek findTrayek(ListTrayek L, string kodeTrayek);
+adrHalte findHalte(ListHalte L, string kodeHalte);
+void printTrayek(ListTrayek L);
+void printHalte(ListHalte L);
 
 #endif // MLL_H_INCLUDED

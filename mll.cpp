@@ -13,8 +13,7 @@ void createListHalte(ListHalte &L) {
 }
 
 adrTrayek alokasiTrayek(Trayek x) {
-    /* membuat elemen trayek baru berisi x,
-       list relasinya masih kosong */
+    /* membuat elemen trayek baru berisi x, list relasinya masih kosong */
     adrTrayek p = new elmTrayek;
     p->info = x;
     p->firstRelasi = nullptr;
@@ -49,4 +48,54 @@ void insertFirstHalte(ListHalte &L, adrHalte p) {
        F.S. p ada di awal list halte */
     p->next = L.first;
     L.first = p;
+}
+
+adrTrayek findTrayek(ListTrayek L, string kodeTrayek) {
+    /* mengembalikan alamat trayek yang kodenya sama, kalau tidak ada hasilnya nullptr */
+    adrTrayek p = L.first;
+    while (p != nullptr && p->info.kodeTrayek != kodeTrayek) {
+        p = p->next;
+    }
+    return p;
+}
+
+adrHalte findHalte(ListHalte L, string kodeHalte) {
+    /* mengembalikan alamat halte yang kodenya sama, kalau tidak ada hasilnya nullptr */
+    adrHalte p = L.first;
+    while (p != nullptr && p->info.kodeHalte != kodeHalte) {
+        p = p->next;
+    }
+    return p;
+}
+
+void printTrayek(ListTrayek L) {
+    /* I.S. list trayek bisa kosong
+       F.S. semua data trayek tampil di layar */
+    if (L.first == nullptr) {
+        cout << "Belum ada data trayek." << endl;
+    } else {
+        adrTrayek p = L.first;
+        int i = 1;
+        while (p != nullptr) {
+            cout << i << ". " << p->info.kodeTrayek << " | " << p->info.namaRute << " | " << p->info.warnaAngkot << " | Rp" << p->info.tarif << endl;
+            i++;
+            p = p->next;
+        }
+    }
+}
+
+void printHalte(ListHalte L) {
+    /* I.S. list halte bisa kosong
+       F.S. semua data halte tampil di layar */
+    if (L.first == nullptr) {
+        cout << "Belum ada data halte." << endl;
+    } else {
+        adrHalte p = L.first;
+        int i = 1;
+        while (p != nullptr) {
+            cout << i << ". " << p->info.kodeHalte << " | " << p->info.nama << " | " << p->info.kelurahan << endl;
+            i++;
+            p = p->next;
+        }
+    }
 }
