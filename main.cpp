@@ -33,17 +33,10 @@ int main() {
     insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H02")));
     insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H04")));
 
-    cout << "=== Sebelum Dihapus ===" << endl;
+    cout << "=== Trayek dan Haltenya ===" << endl;
     printTrayekDanHalte(LT);
 
-    // tes hapus: H03 dari rute T01, trayek T02, lalu halte H02
-    deleteHalteDariTrayek(findTrayek(LT, "T01"), findHalte(LH, "H03"));
-    deleteTrayek(LT, findTrayek(LT, "T02"));
-    deleteHalte(LH, LT, findHalte(LH, "H02"));
-
-    cout << endl << "=== Sesudah Dihapus ===" << endl;
-    printTrayekDanHalte(LT);
-    cout << endl;
-    printHalte(LH);
+    cout << endl << "=== Halte dan Trayeknya ===" << endl;
+    printHalteDanTrayek(LH, LT);
     return 0;
 }
