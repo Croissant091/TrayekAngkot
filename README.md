@@ -30,7 +30,7 @@ Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kot
 
 ### Fungsionalitas Umum BST
 - [ ] Insert, cari, dan hapus node
-- [ ] Traversal in-order, pre-order, post-order
+- [x] Traversal in-order, pre-order, post-order
 - [ ] Minimum, maksimum, tinggi pohon, jumlah node
 
 ### Fungsionalitas Khusus

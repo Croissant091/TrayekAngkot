@@ -1,10 +1,12 @@
-#include "mll.h"
+#include "bst.h"
 
 int main() {
     ListTrayek LT;
     ListHalte LH;
+    BST T;
     createListTrayek(LT);
     createListHalte(LH);
+    createBST(T);
 
     // data contoh dari laporan tahap 1
     insertLastTrayek(LT, alokasiTrayek({"T01", "Bojongsoang - Citeureup", "Hijau", 5000}));
@@ -33,10 +35,31 @@ int main() {
     insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H02")));
     insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H04")));
 
-    cout << "=== Trayek dan Haltenya ===" << endl;
-    printTrayekDanHalte(LT);
+    // halte dimasukkan ke bst dengan urutan seperti gambar bst di laporan
+    insertBST(T.root, alokasiNode(findHalte(LH, "H04")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H02")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H06")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H01")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H03")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H05")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H07")));
 
-    cout << endl << "=== Halte dan Trayeknya ===" << endl;
-    printHalteDanTrayek(LH, LT);
+    cout << "=== In-order ===" << endl;
+    inOrder(T.root);
+    cout << endl << "=== Pre-order ===" << endl;
+    preOrder(T.root);
+    cout << endl << "=== Post-order ===" << endl;
+    postOrder(T.root);
+
+    cout << endl << "=== Tes Cari dan Kode Kembar ===" << endl;
+    adrNode n = searchBST(T.root, "H03");
+    if (n != nullptr) {
+        cout << "H03 ditemukan: " << n->halte->info.nama << endl;
+    }
+    adrNode dobel = alokasiNode(findHalte(LH, "H02"));
+    if (!insertBST(T.root, dobel)) {
+        cout << "H02 sudah ada di bst, insert ditolak" << endl;
+        delete dobel;
+    }
     return 0;
 }
