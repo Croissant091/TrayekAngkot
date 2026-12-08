@@ -99,3 +99,58 @@ void printHalte(ListHalte L) {
         }
     }
 }
+
+adrRelasi alokasiRelasi(adrHalte h) {
+    /* membuat elemen relasi baru yang menunjuk ke halte h */
+    adrRelasi r = new elmRelasi;
+    r->halte = h;
+    r->next = nullptr;
+    return r;
+}
+
+void insertHalteKeTrayek(adrTrayek t, adrRelasi r) {
+    /* I.S. trayek t ada, r sudah dialokasi
+       F.S. r ada di akhir list relasi t, jadi halte baru jadi pemberhentian terakhir */
+    if (t->firstRelasi == nullptr) {
+        t->firstRelasi = r;
+    } else {
+        adrRelasi q = t->firstRelasi;
+        while (q->next != nullptr) {
+            q = q->next;
+        }
+        q->next = r;
+    }
+}
+
+bool cekRelasi(adrTrayek t, adrHalte h) {
+    /* mengembalikan true kalau trayek t melewati halte h */
+    adrRelasi r = t->firstRelasi;
+    while (r != nullptr && r->halte != h) {
+        r = r->next;
+    }
+    return r != nullptr;
+}
+
+void printTrayekDanHalte(ListTrayek L) {
+    /* I.S. list trayek bisa kosong
+       F.S. tiap trayek tampil beserta urutan haltenya */
+    if (L.first == nullptr) {
+        cout << "Belum ada data trayek." << endl;
+    } else {
+        adrTrayek p = L.first;
+        while (p != nullptr) {
+            cout << p->info.kodeTrayek << " | " << p->info.namaRute << endl;
+            adrRelasi r = p->firstRelasi;
+            if (r == nullptr) {
+                cout << "   (belum ada halte)" << endl;
+            }
+            int i = 1;
+            while (r != nullptr) {
+                cout << "   " << i << ". " << r->halte->info.kodeHalte << " | " << r->halte->info.nama << endl;
+                i++;
+                r = r->next;
+            }
+            p = p->next;
+        }
+    }
+}

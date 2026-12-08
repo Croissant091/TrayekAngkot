@@ -59,5 +59,9 @@ adrTrayek findTrayek(ListTrayek L, string kodeTrayek);
 adrHalte findHalte(ListHalte L, string kodeHalte);
 void printTrayek(ListTrayek L);
 void printHalte(ListHalte L);
+adrRelasi alokasiRelasi(adrHalte h);
+void insertHalteKeTrayek(adrTrayek t, adrRelasi r);
+bool cekRelasi(adrTrayek t, adrHalte h);
+void printTrayekDanHalte(ListTrayek L);
 
 #endif // MLL_H_INCLUDED

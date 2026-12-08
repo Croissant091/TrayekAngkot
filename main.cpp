@@ -19,21 +19,30 @@ int main() {
     insertFirstHalte(LH, alokasiHalte({"H06", "Halte Buah Batu", "Buah Batu"}));
     insertFirstHalte(LH, alokasiHalte({"H07", "Halte Cipagalo", "Cipagalo"}));
 
-    cout << "=== Daftar Trayek ===" << endl;
-    printTrayek(LT);
+    // urutan halte tiap trayek, dimasukkan dari halte awal sampai halte akhir
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H05")));
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H01")));
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H02")));
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H03")));
 
-    // halte pakai insert first, jadi yang terakhir dimasukkan tampil paling atas
-    cout << endl << "=== Daftar Halte ===" << endl;
-    printHalte(LH);
+    insertHalteKeTrayek(findTrayek(LT, "T02"), alokasiRelasi(findHalte(LH, "H06")));
+    insertHalteKeTrayek(findTrayek(LT, "T02"), alokasiRelasi(findHalte(LH, "H02")));
+    insertHalteKeTrayek(findTrayek(LT, "T02"), alokasiRelasi(findHalte(LH, "H04")));
 
-    cout << endl << "=== Tes Cari ===" << endl;
-    adrTrayek t = findTrayek(LT, "T02");
-    if (t != nullptr) {
-        cout << "T02 ditemukan: " << t->info.namaRute << endl;
+    insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H01")));
+    insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H02")));
+    insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H04")));
+
+    cout << "=== Trayek dan Haltenya ===" << endl;
+    printTrayekDanHalte(LT);
+
+    cout << endl << "=== Tes Cek Relasi ===" << endl;
+    adrTrayek t1 = findTrayek(LT, "T01");
+    if (cekRelasi(t1, findHalte(LH, "H02"))) {
+        cout << "T01 melewati H02" << endl;
     }
-    adrHalte h = findHalte(LH, "H09");
-    if (h == nullptr) {
-        cout << "H09 tidak ditemukan" << endl;
+    if (!cekRelasi(t1, findHalte(LH, "H07"))) {
+        cout << "T01 tidak melewati H07" << endl;
     }
     return 0;
 }

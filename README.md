@@ -22,9 +22,9 @@ Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kot
 ## Fitur
 
 ### Fungsionalitas Umum MLL
-- [ ] Tambah trayek, halte, dan relasi
+- [x] Tambah trayek, halte, dan relasi
 - [ ] Hapus trayek, halte, dan relasi tertentu
-- [ ] Cari trayek, halte, dan cek relasi
+- [x] Cari trayek, halte, dan cek relasi
 - [ ] Tampilkan trayek beserta haltenya dan halte beserta trayeknya
 - [ ] Hitung jumlah halte per trayek dan jumlah trayek per halte
 
@@ -42,12 +42,6 @@ Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kot
 ## Cara Menjalankan
 
 **Code::Blocks**: buka folder project, build & run (F9).
-
-**Terminal (g++)**:
-```bash
-g++ main.cpp mll.cpp -o trayek
-./trayek
-```
 
 ## Anggota Kelompok
 
