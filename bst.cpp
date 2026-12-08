@@ -74,3 +74,80 @@ void postOrder(adrNode root) {
         cout << root->halte->info.kodeHalte << " | " << root->halte->info.nama << endl;
     }
 }
+
+adrNode minBST(adrNode root) {
+    /* mengembalikan node dengan kode halte paling kecil (paling kiri), nullptr kalau bst kosong */
+    adrNode p = root;
+    if (p != nullptr) {
+        while (p->kiri != nullptr) {
+            p = p->kiri;
+        }
+    }
+    return p;
+}
+
+adrNode maxBST(adrNode root) {
+    /* mengembalikan node dengan kode halte paling besar (paling kanan), nullptr kalau bst kosong */
+    adrNode p = root;
+    if (p != nullptr) {
+        while (p->kanan != nullptr) {
+            p = p->kanan;
+        }
+    }
+    return p;
+}
+
+void deleteBST(adrNode &root, string kodeHalte) {
+    /* I.S. bst bisa kosong, kode halte belum tentu ada
+       F.S. node dengan kode itu dihapus dari bst, elemen halte di list halte tidak ikut dihapus */
+    if (root != nullptr) {
+        if (kodeHalte < root->halte->info.kodeHalte) {
+            deleteBST(root->kiri, kodeHalte);
+        } else if (kodeHalte > root->halte->info.kodeHalte) {
+            deleteBST(root->kanan, kodeHalte);
+        } else if (root->kiri == nullptr && root->kanan == nullptr) {
+            // kasus daun: langsung dihapus
+            delete root;
+            root = nullptr;
+        } else if (root->kiri == nullptr) {
+            // kasus satu anak (kanan): anak kanan naik menggantikan
+            adrNode p = root;
+            root = root->kanan;
+            delete p;
+        } else if (root->kanan == nullptr) {
+            // kasus satu anak (kiri): anak kiri naik menggantikan
+            adrNode p = root;
+            root = root->kiri;
+            delete p;
+        } else {
+            // kasus dua anak: isi diganti halte terkecil di subtree kanan, lalu node itu yang dihapus
+            adrNode pengganti = minBST(root->kanan);
+            root->halte = pengganti->halte;
+            deleteBST(root->kanan, pengganti->halte->info.kodeHalte);
+        }
+    }
+}
+
+int tinggiBST(adrNode root) {
+    /* mengembalikan tinggi bst, dihitung dari banyak level (bst kosong = 0, satu node = 1) */
+    int tinggi = 0;
+    if (root != nullptr) {
+        int kiri = tinggiBST(root->kiri);
+        int kanan = tinggiBST(root->kanan);
+        if (kiri > kanan) {
+            tinggi = kiri + 1;
+        } else {
+            tinggi = kanan + 1;
+        }
+    }
+    return tinggi;
+}
+
+int jumlahNode(adrNode root) {
+    /* mengembalikan banyak node di bst */
+    int jumlah = 0;
+    if (root != nullptr) {
+        jumlah = 1 + jumlahNode(root->kiri) + jumlahNode(root->kanan);
+    }
+    return jumlah;
+}

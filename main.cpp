@@ -44,22 +44,23 @@ int main() {
     insertBST(T.root, alokasiNode(findHalte(LH, "H05")));
     insertBST(T.root, alokasiNode(findHalte(LH, "H07")));
 
-    cout << "=== In-order ===" << endl;
-    inOrder(T.root);
-    cout << endl << "=== Pre-order ===" << endl;
-    preOrder(T.root);
-    cout << endl << "=== Post-order ===" << endl;
-    postOrder(T.root);
+    cout << "=== Info BST ===" << endl;
+    cout << "Jumlah node : " << jumlahNode(T.root) << endl;
+    cout << "Tinggi      : " << tinggiBST(T.root) << endl;
+    cout << "Minimum     : " << minBST(T.root)->halte->info.kodeHalte << endl;
+    cout << "Maksimum    : " << maxBST(T.root)->halte->info.kodeHalte << endl;
 
-    cout << endl << "=== Tes Cari dan Kode Kembar ===" << endl;
-    adrNode n = searchBST(T.root, "H03");
-    if (n != nullptr) {
-        cout << "H03 ditemukan: " << n->halte->info.nama << endl;
-    }
-    adrNode dobel = alokasiNode(findHalte(LH, "H02"));
-    if (!insertBST(T.root, dobel)) {
-        cout << "H02 sudah ada di bst, insert ditolak" << endl;
-        delete dobel;
-    }
+    // tes hapus 3 kasus: H07 daun, H06 jadi punya satu anak setelah H07 hilang, H04 akar dengan dua anak
+    deleteBST(T.root, "H07");
+    deleteBST(T.root, "H06");
+    deleteBST(T.root, "H04");
+
+    cout << endl << "=== Setelah hapus H07, H06, H04 ===" << endl;
+    cout << "In-order:" << endl;
+    inOrder(T.root);
+    cout << "Pre-order:" << endl;
+    preOrder(T.root);
+    cout << "Jumlah node : " << jumlahNode(T.root) << endl;
+    cout << "Tinggi      : " << tinggiBST(T.root) << endl;
     return 0;
 }

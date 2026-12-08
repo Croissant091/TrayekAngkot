@@ -23,5 +23,10 @@ adrNode searchBST(adrNode root, string kodeHalte);
 void inOrder(adrNode root);
 void preOrder(adrNode root);
 void postOrder(adrNode root);
+adrNode minBST(adrNode root);
+adrNode maxBST(adrNode root);
+void deleteBST(adrNode &root, string kodeHalte);
+int tinggiBST(adrNode root);
+int jumlahNode(adrNode root);
 
 #endif // BST_H_INCLUDED
