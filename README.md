@@ -23,7 +23,7 @@ Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kot
 
 ### Fungsionalitas Umum MLL
 - [x] Tambah trayek, halte, dan relasi
-- [ ] Hapus trayek, halte, dan relasi tertentu
+- [x] Hapus trayek, halte, dan relasi tertentu
 - [x] Cari trayek, halte, dan cek relasi
 - [ ] Tampilkan trayek beserta haltenya dan halte beserta trayeknya
 - [ ] Hitung jumlah halte per trayek dan jumlah trayek per halte

@@ -63,5 +63,8 @@ adrRelasi alokasiRelasi(adrHalte h);
 void insertHalteKeTrayek(adrTrayek t, adrRelasi r);
 bool cekRelasi(adrTrayek t, adrHalte h);
 void printTrayekDanHalte(ListTrayek L);
+void deleteHalteDariTrayek(adrTrayek t, adrHalte h);
+void deleteTrayek(ListTrayek &L, adrTrayek t);
+void deleteHalte(ListHalte &LH, ListTrayek &LT, adrHalte h);
 
 #endif // MLL_H_INCLUDED

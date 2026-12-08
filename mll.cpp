@@ -154,3 +154,71 @@ void printTrayekDanHalte(ListTrayek L) {
         }
     }
 }
+
+void deleteHalteDariTrayek(adrTrayek t, adrHalte h) {
+    /* I.S. trayek t ada, halte h belum tentu ada di rute t
+       F.S. relasi ke halte h dihapus dari rute t, urutan halte lain tetap */
+    adrRelasi r = t->firstRelasi;
+    adrRelasi prev = nullptr;
+    while (r != nullptr && r->halte != h) {
+        prev = r;
+        r = r->next;
+    }
+    if (r != nullptr) {
+        if (prev == nullptr) {
+            t->firstRelasi = r->next;
+        } else {
+            prev->next = r->next;
+        }
+        delete r;
+    }
+}
+
+void deleteTrayek(ListTrayek &L, adrTrayek t) {
+    /* I.S. list trayek bisa kosong, t belum tentu ada di list
+       F.S. trayek t beserta semua relasinya dihapus dari list */
+    adrTrayek p = L.first;
+    adrTrayek prev = nullptr;
+    while (p != nullptr && p != t) {
+        prev = p;
+        p = p->next;
+    }
+    if (p != nullptr) {
+        // hapus semua relasi milik trayek ini dulu
+        while (p->firstRelasi != nullptr) {
+            adrRelasi r = p->firstRelasi;
+            p->firstRelasi = r->next;
+            delete r;
+        }
+        if (prev == nullptr) {
+            L.first = p->next;
+        } else {
+            prev->next = p->next;
+        }
+        delete p;
+    }
+}
+
+void deleteHalte(ListHalte &LH, ListTrayek &LT, adrHalte h) {
+    /* I.S. list halte bisa kosong, h belum tentu ada di list
+       F.S. halte h dilepas dari semua trayek lalu dihapus dari list halte */
+    adrTrayek t = LT.first;
+    while (t != nullptr) {
+        deleteHalteDariTrayek(t, h);
+        t = t->next;
+    }
+    adrHalte p = LH.first;
+    adrHalte prev = nullptr;
+    while (p != nullptr && p != h) {
+        prev = p;
+        p = p->next;
+    }
+    if (p != nullptr) {
+        if (prev == nullptr) {
+            LH.first = p->next;
+        } else {
+            prev->next = p->next;
+        }
+        delete p;
+    }
+}
