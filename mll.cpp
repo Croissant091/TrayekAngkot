@@ -139,7 +139,7 @@ void printTrayekDanHalte(ListTrayek L) {
     } else {
         adrTrayek p = L.first;
         while (p != nullptr) {
-            cout << p->info.kodeTrayek << " | " << p->info.namaRute << endl;
+            cout << p->info.kodeTrayek << " | " << p->info.namaRute << " (" << hitungHalteTrayek(p) << " halte)" << endl;
             adrRelasi r = p->firstRelasi;
             if (r == nullptr) {
                 cout << "   (belum ada halte)" << endl;
@@ -220,5 +220,54 @@ void deleteHalte(ListHalte &LH, ListTrayek &LT, adrHalte h) {
             prev->next = p->next;
         }
         delete p;
+    }
+}
+
+int hitungHalteTrayek(adrTrayek t) {
+    /* mengembalikan jumlah halte yang dilewati trayek t */
+    int jumlah = 0;
+    adrRelasi r = t->firstRelasi;
+    while (r != nullptr) {
+        jumlah++;
+        r = r->next;
+    }
+    return jumlah;
+}
+
+int hitungTrayekHalte(ListTrayek L, adrHalte h) {
+    /* mengembalikan jumlah trayek yang melewati halte h */
+    int jumlah = 0;
+    adrTrayek t = L.first;
+    while (t != nullptr) {
+        if (cekRelasi(t, h)) {
+            jumlah++;
+        }
+        t = t->next;
+    }
+    return jumlah;
+}
+
+void printHalteDanTrayek(ListHalte LH, ListTrayek LT) {
+    /* I.S. list halte dan list trayek bisa kosong
+       F.S. tiap halte tampil beserta trayek yang melewatinya */
+    if (LH.first == nullptr) {
+        cout << "Belum ada data halte." << endl;
+    } else {
+        adrHalte h = LH.first;
+        while (h != nullptr) {
+            int jumlah = hitungTrayekHalte(LT, h);
+            cout << h->info.kodeHalte << " | " << h->info.nama << " (" << jumlah << " trayek)" << endl;
+            if (jumlah == 0) {
+                cout << "   (belum dilewati trayek)" << endl;
+            }
+            adrTrayek t = LT.first;
+            while (t != nullptr) {
+                if (cekRelasi(t, h)) {
+                    cout << "   - " << t->info.kodeTrayek << " | " << t->info.namaRute << endl;
+                }
+                t = t->next;
+            }
+            h = h->next;
+        }
     }
 }
