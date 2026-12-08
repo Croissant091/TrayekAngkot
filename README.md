@@ -25,8 +25,8 @@ Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kot
 - [x] Tambah trayek, halte, dan relasi
 - [x] Hapus trayek, halte, dan relasi tertentu
 - [x] Cari trayek, halte, dan cek relasi
-- [ ] Tampilkan trayek beserta haltenya dan halte beserta trayeknya
-- [ ] Hitung jumlah halte per trayek dan jumlah trayek per halte
+- [x] Tampilkan trayek beserta haltenya dan halte beserta trayeknya
+- [x] Hitung jumlah halte per trayek dan jumlah trayek per halte
 
 ### Fungsionalitas Umum BST
 - [ ] Insert, cari, dan hapus node
