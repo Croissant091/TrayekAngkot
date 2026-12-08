@@ -66,5 +66,8 @@ void printTrayekDanHalte(ListTrayek L);
 void deleteHalteDariTrayek(adrTrayek t, adrHalte h);
 void deleteTrayek(ListTrayek &L, adrTrayek t);
 void deleteHalte(ListHalte &LH, ListTrayek &LT, adrHalte h);
+int hitungHalteTrayek(adrTrayek t);
+int hitungTrayekHalte(ListTrayek L, adrHalte h);
+void printHalteDanTrayek(ListHalte LH, ListTrayek LT);
 
 #endif // MLL_H_INCLUDED
