@@ -73,3 +73,80 @@ void printTrayekLangsung(ListTrayek L, adrHalte a, adrHalte b) {
         cout << "Tidak ada trayek langsung, perlu transit." << endl;
     }
 }
+
+void cariHalteDanTrayek(BST T, ListTrayek L, string kodeHalte) {
+    /* I.S. bst dan list trayek bisa kosong
+       F.S. halte dicari lewat bst, kalau ketemu tampil datanya beserta trayek yang melewatinya */
+    adrNode n = searchBST(T.root, kodeHalte);
+    if (n == nullptr) {
+        cout << "Halte dengan kode " << kodeHalte << " tidak ditemukan." << endl;
+    } else {
+        adrHalte h = n->halte;
+        cout << "Halte     : " << h->info.kodeHalte << " | " << h->info.nama << endl;
+        cout << "Kelurahan : " << h->info.kelurahan << endl;
+        cout << "Dilewati " << hitungTrayekHalte(L, h) << " trayek:" << endl;
+        int i = 1;
+        adrTrayek t = L.first;
+        while (t != nullptr) {
+            int pos = posisiHalte(t, h);
+            if (pos > 0) {
+                cout << "   " << i << ". " << t->info.kodeTrayek << " | " << t->info.namaRute << " | " << t->info.warnaAngkot << " (halte ke-" << pos << " di rute)" << endl;
+                i++;
+            }
+            t = t->next;
+        }
+        if (i == 1) {
+            cout << "   (belum dilewati trayek)" << endl;
+        }
+    }
+}
+
+void hitungMaksTrayek(adrNode root, ListTrayek L, int &maks) {
+    /* I.S. maks sudah diisi nilai awal
+       F.S. maks berisi jumlah trayek paling banyak yang melewati satu halte di bst */
+    if (root != nullptr) {
+        hitungMaksTrayek(root->kiri, L, maks);
+        int n = hitungTrayekHalte(L, root->halte);
+        if (n > maks) {
+            maks = n;
+        }
+        hitungMaksTrayek(root->kanan, L, maks);
+    }
+}
+
+void printHalteJumlahTrayek(adrNode root, ListTrayek L, int jumlah, int &banyak) {
+    /* I.S. banyak sudah diisi nilai awal
+       F.S. halte yang dilewati tepat sebanyak jumlah trayek tampil urut kode, banyak bertambah sesuai halte yang tampil */
+    if (root != nullptr) {
+        printHalteJumlahTrayek(root->kiri, L, jumlah, banyak);
+        if (hitungTrayekHalte(L, root->halte) == jumlah) {
+            banyak++;
+            cout << "   " << banyak << ". " << root->halte->info.kodeHalte << " | " << root->halte->info.nama << " | " << root->halte->info.kelurahan << endl;
+        }
+        printHalteJumlahTrayek(root->kanan, L, jumlah, banyak);
+    }
+}
+
+void printHalteTersibukDanKosong(BST T, ListTrayek L) {
+    /* I.S. bst dan list trayek bisa kosong
+       F.S. tampil halte yang dilewati trayek paling banyak dan halte yang tidak dilewati trayek mana pun */
+    if (T.root == nullptr) {
+        cout << "Belum ada data halte." << endl;
+    } else {
+        int maks = 0;
+        int banyak = 0;
+        hitungMaksTrayek(T.root, L, maks);
+        if (maks == 0) {
+            cout << "Belum ada halte yang dilewati trayek." << endl;
+        } else {
+            cout << "Halte tersibuk (dilewati " << maks << " trayek):" << endl;
+            printHalteJumlahTrayek(T.root, L, maks, banyak);
+        }
+        cout << "Halte yang tidak dilewati trayek mana pun:" << endl;
+        banyak = 0;
+        printHalteJumlahTrayek(T.root, L, 0, banyak);
+        if (banyak == 0) {
+            cout << "   (tidak ada, semua halte sudah dilewati trayek)" << endl;
+        }
+    }
+}
