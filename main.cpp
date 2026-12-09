@@ -1,4 +1,4 @@
-#include "bst.h"
+#include "fitur.h"
 
 int main() {
     ListTrayek LT;
@@ -44,23 +44,12 @@ int main() {
     insertBST(T.root, alokasiNode(findHalte(LH, "H05")));
     insertBST(T.root, alokasiNode(findHalte(LH, "H07")));
 
-    cout << "=== Info BST ===" << endl;
-    cout << "Jumlah node : " << jumlahNode(T.root) << endl;
-    cout << "Tinggi      : " << tinggiBST(T.root) << endl;
-    cout << "Minimum     : " << minBST(T.root)->halte->info.kodeHalte << endl;
-    cout << "Maksimum    : " << maxBST(T.root)->halte->info.kodeHalte << endl;
+    cout << "=== Fitur 2: Cari Halte ===" << endl;
+    cariHalteDanTrayek(T, LT, "H02");
+    cout << endl;
+    cariHalteDanTrayek(T, LT, "H09");
 
-    // tes hapus 3 kasus: H07 daun, H06 jadi punya satu anak setelah H07 hilang, H04 akar dengan dua anak
-    deleteBST(T.root, "H07");
-    deleteBST(T.root, "H06");
-    deleteBST(T.root, "H04");
-
-    cout << endl << "=== Setelah hapus H07, H06, H04 ===" << endl;
-    cout << "In-order:" << endl;
-    inOrder(T.root);
-    cout << "Pre-order:" << endl;
-    preOrder(T.root);
-    cout << "Jumlah node : " << jumlahNode(T.root) << endl;
-    cout << "Tinggi      : " << tinggiBST(T.root) << endl;
+    cout << endl << "=== Fitur 4: Halte Tersibuk dan Tanpa Trayek ===" << endl;
+    printHalteTersibukDanKosong(T, LT);
     return 0;
 }
