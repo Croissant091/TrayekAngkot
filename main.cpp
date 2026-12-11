@@ -101,7 +101,9 @@ void menuHalte(ListHalte &LH, ListTrayek &LT, BST &T) {
         } else if (pilihan != "0") {
             cout << "Pilihan tidak tersedia." << endl;
         }
-        cout << endl;
+        if (pilihan != "0") {
+            cout << endl;
+        }
     }
 }
 
@@ -150,7 +152,9 @@ void menuTrayek(ListTrayek &LT) {
         } else if (pilihan != "0") {
             cout << "Pilihan tidak tersedia." << endl;
         }
-        cout << endl;
+        if (pilihan != "0") {
+            cout << endl;
+        }
     }
 }
 
@@ -216,8 +220,49 @@ void menuAturRute(ListTrayek &LT, BST T) {
         } else if (pilihan != "0") {
             cout << "Pilihan tidak tersedia." << endl;
         }
-        cout << endl;
+        if (pilihan != "0") {
+            cout << endl;
+        }
     }
+}
+
+void isiDataContoh(ListTrayek &LT, ListHalte &LH, BST &T) {
+    /* I.S. list trayek, list halte, dan bst masih kosong
+       F.S. terisi data contoh dari laporan (3 trayek, 7 halte, dan rute tiap trayek) */
+    insertLastTrayek(LT, alokasiTrayek({"T01", "Bojongsoang - Citeureup", "Hijau", 5000}));
+    insertLastTrayek(LT, alokasiTrayek({"T02", "Buah Batu - Baleendah", "Biru", 4000}));
+    insertLastTrayek(LT, alokasiTrayek({"T03", "Sukapura - Baleendah", "Kuning", 6000}));
+
+    insertFirstHalte(LH, alokasiHalte({"H01", "Halte Telkom University", "Sukapura"}));
+    insertFirstHalte(LH, alokasiHalte({"H02", "Halte Dayeuhkolot", "Dayeuhkolot"}));
+    insertFirstHalte(LH, alokasiHalte({"H03", "Halte Citeureup", "Citeureup"}));
+    insertFirstHalte(LH, alokasiHalte({"H04", "Halte Baleendah", "Baleendah"}));
+    insertFirstHalte(LH, alokasiHalte({"H05", "Halte Bojongsoang", "Bojongsoang"}));
+    insertFirstHalte(LH, alokasiHalte({"H06", "Halte Buah Batu", "Buah Batu"}));
+    insertFirstHalte(LH, alokasiHalte({"H07", "Halte Cipagalo", "Cipagalo"}));
+
+    // urutan halte tiap trayek, dimasukkan dari halte awal sampai halte akhir
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H05")));
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H01")));
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H02")));
+    insertHalteKeTrayek(findTrayek(LT, "T01"), alokasiRelasi(findHalte(LH, "H03")));
+
+    insertHalteKeTrayek(findTrayek(LT, "T02"), alokasiRelasi(findHalte(LH, "H06")));
+    insertHalteKeTrayek(findTrayek(LT, "T02"), alokasiRelasi(findHalte(LH, "H02")));
+    insertHalteKeTrayek(findTrayek(LT, "T02"), alokasiRelasi(findHalte(LH, "H04")));
+
+    insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H01")));
+    insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H02")));
+    insertHalteKeTrayek(findTrayek(LT, "T03"), alokasiRelasi(findHalte(LH, "H04")));
+
+    // halte dimasukkan ke bst dengan urutan seperti gambar bst di laporan
+    insertBST(T.root, alokasiNode(findHalte(LH, "H04")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H02")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H06")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H01")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H03")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H05")));
+    insertBST(T.root, alokasiNode(findHalte(LH, "H07")));
 }
 
 void tampilInfoBST(BST T) {
@@ -259,6 +304,7 @@ int main() {
         cout << "6. Cari Trayek Langsung Halte A ke Halte B" << endl;
         cout << "7. Halte Tersibuk dan Halte Tanpa Trayek" << endl;
         cout << "8. Info BST Halte" << endl;
+        cout << "9. Isi Data Contoh" << endl;
         cout << "0. Keluar" << endl;
         pilihan = bacaInput("Pilih menu: ");
         cout << endl;
@@ -292,6 +338,13 @@ int main() {
             printHalteTersibukDanKosong(T, LT);
         } else if (pilihan == "8") {
             tampilInfoBST(T);
+        } else if (pilihan == "9") {
+            if (LT.first == nullptr && LH.first == nullptr) {
+                isiDataContoh(LT, LH, T);
+                cout << "Data contoh berhasil diisi: 3 trayek dan 7 halte." << endl;
+            } else {
+                cout << "Data contoh hanya bisa diisi saat data trayek dan halte masih kosong." << endl;
+            }
         } else if (pilihan != "0") {
             cout << "Pilihan tidak tersedia." << endl;
         }

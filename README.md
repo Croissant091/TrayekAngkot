@@ -34,10 +34,24 @@ Program console C++ untuk membantu dinas perhubungan mendata trayek angkutan kot
 - [x] Minimum, maksimum, tinggi pohon, jumlah node
 
 ### Fungsionalitas Khusus
-- [ ] Menyusun urutan halte suatu trayek dan menampilkan rute dari halte awal ke akhir
-- [ ] Mencari halte melalui BST dan menampilkan seluruh trayek yang melewatinya
-- [ ] Menampilkan trayek langsung dari halte A ke halte B (tanpa transit)
-- [ ] Menampilkan halte tersibuk dan halte yang tidak dilewati trayek mana pun
+- [x] Menyusun urutan halte suatu trayek dan menampilkan rute dari halte awal ke akhir
+- [x] Mencari halte melalui BST dan menampilkan seluruh trayek yang melewatinya
+- [x] Menampilkan trayek langsung dari halte A ke halte B (tanpa transit)
+- [x] Menampilkan halte tersibuk dan halte yang tidak dilewati trayek mana pun
+
+## Menu Program
+
+| No | Menu | Isi |
+|---|---|---|
+| 1 | Kelola Data Halte | tambah, hapus, tampil halte (urut kode lewat BST), halte beserta trayeknya |
+| 2 | Kelola Data Trayek | tambah, hapus, tampil trayek, trayek beserta haltenya |
+| 3 | Atur Halte pada Trayek | tambah halte di akhir rute, sisipkan setelah halte tertentu, hapus dari rute, cek relasi |
+| 4 | Tampilkan Rute Trayek | fitur khusus 1 |
+| 5 | Cari Halte dan Trayek yang Melewatinya | fitur khusus 2 |
+| 6 | Cari Trayek Langsung Halte A ke Halte B | fitur khusus 3 |
+| 7 | Halte Tersibuk dan Halte Tanpa Trayek | fitur khusus 4 |
+| 8 | Info BST Halte | traversal, minimum, maksimum, tinggi, jumlah node |
+| 9 | Isi Data Contoh | mengisi 3 trayek dan 7 halte dari laporan (hanya saat data masih kosong) |
 
 ## Cara Menjalankan
 
